@@ -1,15 +1,13 @@
-# Notes
+# notes
 
-## Done
-- Scan a folder, list video files, save a JSON index.
-- Search the saved index by filename, case-insensitive.
-- Tests: 2 passed (`test_find_videos_finds_only_videos`, `test_search_index_matches_name`).
-- Verified: `scan sample_videos` finds 3 videos, `search clip_a` returns 1 file.
+scan works. search works. 2 tests pass.
 
-## Bugs
-- `search missing` returns no output and exit 0. TODO: print "no matches".
+`scan sample_videos` found 3 videos. `search clip_a` gave me the one file back. good enough to move on.
 
-## TODO
-- Duplicate detection with hashlib.
-- ffprobe metadata: duration, resolution, fps, codec.
-- Add a test for an empty folder.
+one annoying bit: `search missing` prints nothing and exits 0. looks like it worked when it didn't. need a "no matches" line.
+
+search with no catalog.json used to crash with FileNotFoundError. fixed in load_index, it prints "no catalog yet, run scan first" and returns empty. tested, exit 0.
+
+also the first pytest run on github failed because i forgot to install pytest on the runner. fixed that, run 2 passed in 11 seconds. silly mistake, noted so i don't do it again.
+
+next up is duplicates with hashlib, then ffprobe. empty folder test still missing too.
