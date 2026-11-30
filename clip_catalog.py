@@ -42,8 +42,12 @@ def save_index(items, out="catalog.json"):
 
 
 def load_index(path="catalog.json"):
-    with open(path) as f:
-        return json.load(f)
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except FileNotFoundError:
+        print("no catalog yet, run scan first")
+        return []
 
 
 def search_index(word, path="catalog.json"):
