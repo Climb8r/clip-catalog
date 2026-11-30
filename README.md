@@ -7,14 +7,16 @@ No extra packages. Python 3.12.
 
 ## Use
 ```bash
-python clip_catalog.py scan test_videos
+python generate_samples.py
+python clip_catalog.py scan sample_videos
 python clip_catalog.py search clip_a
 ```
 
 ## Output
 `scan` writes `catalog.json` with name, path, size, modified date for each video file (.mp4, .mov, .mkv, .avi, .webm).
 
-## Limitations
-- No duration, resolution, fps, or codec yet — that is Week 3, with ffprobe.
-- No duplicate detection yet — that is Week 2, with hashlib.
+## TODO
+- Add duplicate detection with hashlib.
+- Add ffprobe metadata: duration, resolution, fps, codec.
+- Print "no matches" when a search finds nothing.
 - Search is by filename only, case-insensitive.
