@@ -11,3 +11,5 @@ search with no catalog.json used to crash with FileNotFoundError. fixed in load_
 also the first pytest run on github failed because i forgot to install pytest on the runner. fixed that, run 2 passed in 11 seconds. silly mistake, noted so i don't do it again.
 
 next up is duplicates with hashlib, then ffprobe. empty folder test still missing too.
+
+duplicates done: scan now stores a sha256 hash for each file, and `duplicates` groups files with the same hash. search now prints "no matches for <word>" instead of exiting quietly. empty folder test added. 12 tests pass.
